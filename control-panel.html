@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — VIP Accessories</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- Login -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="brand">VIP <span>Admin</span></div>
+    <p class="sub">Sign in to manage orders, products, and store settings.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Sign In</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- App -->
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div class="brand">VIP <span>Admin</span></div>
+    <button class="nav-item active" data-view="overview">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+      Overview
+    </button>
+    <button class="nav-item" data-view="orders">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+      Orders
+    </button>
+    <button class="nav-item" data-view="products">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+      Products
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      Settings
+    </button>
+    <div class="sidebar-footer">
+      <div class="username" id="usernameDisplay"></div>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="width:100%">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- Overview -->
+    <section class="view active" id="view-overview">
+      <div class="main-head"><h2>Overview</h2></div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Total Orders</div><div class="value" id="statOrders">–</div></div>
+        <div class="stat-card"><div class="label">Total Revenue</div><div class="value" id="statRevenue">–</div></div>
+        <div class="stat-card"><div class="label">Customers</div><div class="value" id="statCustomers">–</div></div>
+        <div class="stat-card"><div class="label">Products Live</div><div class="value" id="statProducts">–</div></div>
+      </div>
+      <div class="panel">
+        <h3>Best Selling Bracelets</h3>
+        <div id="bestSellersList"></div>
+      </div>
+    </section>
+
+    <!-- Orders -->
+    <section class="view" id="view-orders">
+      <div class="main-head"><h2>Orders</h2></div>
+      <div class="toolbar">
+        <input type="text" id="orderSearch" placeholder="Search name, phone, or order #" />
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option>New Order</option>
+          <option>Confirmed</option>
+          <option>Preparing</option>
+          <option>Shipped</option>
+          <option>Delivered</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Order #</th><th>Customer</th><th>Phone</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="ordersTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Products -->
+    <section class="view" id="view-products">
+      <div class="main-head">
+        <h2>Products</h2>
+        <button class="btn btn-outline btn-sm" id="rescanBtn">Rescan /Images folder</button>
+      </div>
+      <p style="color:var(--smoke);font-size:0.85rem;margin-top:-14px;margin-bottom:18px">
+        Drop a bracelet photo into the <strong>/Images</strong> folder and it appears here automatically. Set its name, price, and tags below.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Photo</th><th>Name</th><th>Price</th><th>Discount</th><th>Best Seller</th><th>New</th><th>Visible</th><th></th></tr>
+        </thead>
+        <tbody id="productsTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings">
+      <div class="main-head"><h2>Settings</h2></div>
+      <div class="panel">
+        <h3>Store</h3>
+        <form class="settings-form" id="storeSettingsForm">
+          <div class="field">
+            <label>Store Name</label>
+            <input type="text" name="storeName" />
+          </div>
+          <div class="field">
+            <label>Instagram Link</label>
+            <input type="url" name="instagramUrl" placeholder="https://instagram.com/yourbracelets" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:fit-content">Save Store Settings</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Change Password</h3>
+        <form class="settings-form" id="passwordForm">
+          <div class="field">
+            <label>Current Password</label>
+            <input type="password" name="currentPassword" required />
+          </div>
+          <div class="field">
+            <label>New Password</label>
+            <input type="password" name="newPassword" required minlength="6" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:fit-content">Update Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Order detail modal -->
+<div class="modal-overlay" id="orderModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="orderModalTitle">Order</h3>
+      <button class="modal-close" id="closeOrderModal">&times;</button>
+    </div>
+    <div class="modal-body" id="orderModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
